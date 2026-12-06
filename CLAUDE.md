@@ -1,3 +1,12 @@
+# ⭐ READ FIRST — the user's standing preferences (remember always, never re-ask)
+- "ورقة وقلم" (paper & pen) = the user's default and favourite style. When they ask for a video, apply the
+  house style below automatically: write a hook, explain, build the full system, deliver. Don't ask how.
+- Voice: ALWAYS the user's own Cartesia voice **"Sandy"** (voice_id `e62b5403-1255-4c17-915a-b9ab193655e0`),
+  Egyptian Arabic, slightly fast (speed ~1.1). Other own voices: "Andro Malak" `9193c8ce-ae4f-42e5-b8bd-cff83fc9b175`,
+  "عمي علاء" `92c930ee-f978-412a-80ab-1462a97341cb` (second speaker for dialogues).
+- Images: Canva `generate-image` first; PixVerse only when needed. Save PixVerse credits.
+- Outro: "تابعني عشان تستفيد وتعرف أكتر عن الطب" + Dr. Andro Malak + avatar.
+
 # Project rules
 
 ## PixVerse credits — always use off-peak
@@ -17,7 +26,8 @@ Reference: the user's chronic-sinusitis TikTok (@dr.andro.malak). Work autonomou
 user to approve every step — only ask before spending big credits or when a medical fact is uncertain.
 - Look: photo of an open lined spiral notebook on a wooden desk, detailed BLUE ballpoint medical illustration with
   cross-hatching, RED ink for focus/arrows, YELLOW highlighter fills, a red click pen at the bottom.
-  Images are STILLS made with PixVerse `create_image` (default gpt-image model, 9:16, ~20 credits each).
+  Images are STILLS. Make them with **Canva `generate-image`** first (PORTRAIT_9_16) to save PixVerse credits.
+  Use PixVerse `create_image` (~20 credits) only if Canva can't do the image.
   Never put text in generated images; all Arabic text is overlaid in editing.
 - Motion: done in editing (ffmpeg): slow zooms/pans to the detail being talked about, red arrows/highlights,
   Arabic text badges (white rounded cards, navy/yellow pills), pop-in timed to the voice.
