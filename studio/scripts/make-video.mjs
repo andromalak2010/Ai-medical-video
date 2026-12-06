@@ -52,6 +52,10 @@ fs.writeFileSync(path.join(outDir, `${slug}.srt`), srt);
 fs.copyFileSync(path.join(proj, 'script.json'), path.join(outDir, 'script.json'));
 
 const out = path.join(outDir, `${slug}.mp4`);
+const raw = path.join(outDir, `${slug}.raw.mp4`);
 console.log(`render: ${scenes.reduce((a, s) => a + s.frames, 0) / FPS}s -> ${out}`);
-execFileSync('npx', ['remotion', 'render', 'src/index.ts', 'MedicalVideo', out, `--props=${path.join(proj, 'props.json')}`, '--codec=h264', '--crf=18', '--audio-codec=aac'], {cwd: root, stdio: 'inherit'});
+execFileSync('npx', ['remotion', 'render', 'src/index.ts', 'MedicalVideo', raw, `--props=${path.join(proj, 'props.json')}`, '--codec=h264', '--crf=18', '--audio-codec=aac'], {cwd: root, stdio: 'inherit'});
+// loudness: social-media standard (-14 LUFS)
+execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', raw, '-c:v', 'copy', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', out]);
+fs.unlinkSync(raw);
 console.log('done:', out);

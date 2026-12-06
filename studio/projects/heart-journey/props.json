@@ -8,56 +8,56 @@
       "label": "The Heart",
       "text": "قلبك بيدُق حوالي مية ألف مرة في اليوم. بس عمرك سألت نفسك، الدم بيمشي إزاي جوّاه؟ تعالى نمشي معاه الرحلة كلها.",
       "audio": "audio/heart-journey/s1.wav",
-      "frames": 276
+      "frames": 296
     },
     {
       "visual": "heart:venae-cavae",
       "label": "Venae Cavae → Right Atrium",
       "text": "الرحلة بتبدأ لما الدم الفقير في الأكسجين يرجع من الجسم، عن طريق الـ superior vena cava والـ inferior vena cava، ويدخل الـ right atrium.",
       "audio": "audio/heart-journey/s2.wav",
-      "frames": 272
+      "frames": 286
     },
     {
       "visual": "heart:right-ventricle",
       "label": "Tricuspid Valve → Right Ventricle",
       "text": "من الـ right atrium، الدم بيعدّي من الـ tricuspid valve للـ right ventricle، اللي بينقبض ويزُقّه من الـ pulmonary valve.",
       "audio": "audio/heart-journey/s3.wav",
-      "frames": 228
+      "frames": 245
     },
     {
       "visual": "lungs",
       "label": "Pulmonary Circulation",
       "text": "الدم بيطلع في الـ pulmonary artery رايح للرئتين. وده من الشرايين القليلة اللي بتشيل دم فقير في الأكسجين.",
       "audio": "audio/heart-journey/s4.wav",
-      "frames": 238
+      "frames": 267
     },
     {
       "visual": "alveoli",
       "label": "Gas Exchange · Alveoli",
       "text": "في الـ alveoli، ثاني أكسيد الكربون بيخرج، والأكسجين بيدخل الدم عن طريق الـ diffusion، والدم بيبقى غني بالأكسجين.",
       "audio": "audio/heart-journey/s5.wav",
-      "frames": 226
+      "frames": 255
     },
     {
       "visual": "heart:left-side",
       "label": "Mitral Valve → Left Ventricle",
       "text": "الدم بيرجع عن طريق الـ pulmonary veins للـ left atrium، ويعدّي من الـ mitral valve للـ left ventricle. ودي أقوى غرفة في القلب، وجدارها أتخن بكتير.",
       "audio": "audio/heart-journey/s6.wav",
-      "frames": 300
+      "frames": 324
     },
     {
       "visual": "systemic",
       "label": "Systemic Circulation",
       "text": "الـ left ventricle بيضخ الدم من الـ aortic valve للـ aorta، ومنها لكل خلية في جسمك. وبعدها الدم يرجع للقلب، والرحلة تبدأ من جديد.",
       "audio": "audio/heart-journey/s7.wav",
-      "frames": 300
+      "frames": 332
     },
     {
       "visual": "outro",
       "label": "Dr. Andro Malak",
-      "text": "دي كانت رحلة الدم جوّه قلبك. تابع دكتور أندرو مالك، لمعلومة طبية جديدة كل يوم.",
+      "text": "دي كانت رحلة الدم جوّه قلبك. تابع دكتور أندرو ملاك، لمعلومة طبية جديدة كل يوم.",
       "audio": "audio/heart-journey/s8.wav",
-      "frames": 192
+      "frames": 202
     }
   ]
 }

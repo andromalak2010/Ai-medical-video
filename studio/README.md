@@ -26,5 +26,5 @@ Dark navy background, cyan/blue glow, Cairo font (bundled, offline), blue = O₂
 Every video carries: "للتثقيف الصحي فقط · ليس نصيحة طبية · صوت مولّد بالذكاء الاصطناعي".
 
 ## Voice
-Cartesia voice "Khaled" (`b068aef8-…`). Cartesia has no native Egyptian voice yet; the script is written in Egyptian dialect.
+Default: your own cloned Cartesia voice "Andro Malak" (`9193c8ce-…`). Audio is loudness-normalised to -14 LUFS automatically.
 To use your own cloned voice later, put its voice ID in `voiceId`. Keys are never stored in code.
