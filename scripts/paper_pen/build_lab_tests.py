@@ -14,6 +14,7 @@ os.makedirs(BUILD, exist_ok=True)
 W, H, FPS = 1080, 1920, 30
 TEMPO = 1.0           # no time-stretch: atempo made Sandy sound hoarse
 PAD = 0.3            # breath between scenes
+OUTNAME = "lab-tests-00-what-are-lab-tests.mp4"
 S = 1080 / 1125       # display->1080 scale for coordinates measured on 1125x2000 previews
 
 
@@ -181,7 +182,7 @@ def build():
         z0, z1 = sh["z"]
         x0a, y0a = sh["frame0"]
         x1a, y1a = sh["frame1"]
-        img = os.path.join(A, sh["img"])
+        img = os.path.join(A, sh.get("img") or sh["vid"])
         # work at 2x for smooth zoompan, then downscale
         zexpr = f"{z0}+({z1}-{z0})*on/{n}"
         xexpr = f"2*({x0a}+({x1a}-{x0a})*on/{n})"
@@ -190,7 +191,12 @@ def build():
               f"zoompan=z='{zexpr}':x='{xexpr}':y='{yexpr}':d={n}:s={W}x{H}:fps={FPS}")
         if sh.get("dim"):
             vf += ",boxblur=12:2,eq=brightness=-0.08"
-        inputs = ["-loop", "1", "-i", img]
+        if sh.get("vid"):  # real video clip: fit to 9:16, hold last frame if voice runs longer
+            vf = (f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},"
+                  f"tpad=stop_mode=clone:stop_duration=30")
+            inputs = ["-i", img]
+        else:
+            inputs = ["-loop", "1", "-i", img]
         fc = f"[0:v]{vf},format=rgba[b0]"
         last = "b0"
         layer_files = sorted(f for f in os.listdir(BUILD) if f.startswith(f"ov_{k:02d}_"))
@@ -212,7 +218,7 @@ def build():
         for c in clips:
             f.write(f"file '{c}'\n")
     os.makedirs(OUT, exist_ok=True)
-    final = os.path.join(OUT, "lab-tests-00-what-are-lab-tests.mp4")
+    final = os.path.join(OUT, OUTNAME)
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst,
                     "-i", voice, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
                     "-shortest", final], check=True)

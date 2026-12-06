@@ -33,6 +33,12 @@ body{font-family:'Noto Kufi Arabic','Noto Sans Arabic',sans-serif;direction:rtl}
 .fact{border:7px solid #2e7d32;color:#1b5e20}
 .brand{left:0;right:0;text-align:center;font-family:'DejaVu Sans',sans-serif;font-weight:800;font-size:68px;color:#fff;
   direction:ltr;text-shadow:0 4px 14px rgba(0,0,0,.7)}
+.glass{border-radius:36px;background:linear-gradient(135deg,rgba(255,255,255,.38),rgba(220,240,250,.18));
+  border:3px solid rgba(255,255,255,.85);box-shadow:0 10px 40px rgba(0,40,70,.25), inset 0 0 40px rgba(255,255,255,.35);backdrop-filter:blur(2px)}
+.gtitle{text-align:center;font-weight:800;color:${NAVY};text-shadow:0 2px 6px rgba(255,255,255,.9)}
+.gitem{display:flex;align-items:center;gap:18px;font-weight:800;color:${NAVY};background:rgba(255,255,255,.82);
+  border-radius:22px;padding:10px 22px;border-right:10px solid ${RED};box-shadow:0 6px 16px rgba(0,40,70,.22);white-space:nowrap;overflow:hidden}
+.gitem .ic{font-family:'Noto Color Emoji';}
 .dim{left:0;top:0;width:${W}px;height:${H}px;background:rgba(255,250,240,.35)}
 `;
 
@@ -69,6 +75,9 @@ function layerHTML(L, idx) {
       return arrowSVG(tx + 210, ty, tx + 18, ty, L.color)
         + `<div class="abs lbl" style="left:${tx + 215}px;top:${ty}px;border-color:${L.color};color:${L.color}">${L.text}</div>`;
     }
+    case 'glass': return `<div class="abs glass" style="left:${L.box[0]}px;top:${L.box[1]}px;width:${L.box[2]}px;height:${L.box[3]}px"></div>`
+      + (L.title ? `<div class="abs gtitle" style="left:${L.box[0]}px;width:${L.box[2]}px;top:${L.box[1] + 26}px;font-size:${L.fs || 54}px">${L.title}</div>` : '');
+    case 'gitem': return `<div class="abs gitem" style="left:${L.box[0] + 18}px;width:${L.box[2] - 36}px;top:${L.y}px;font-size:${L.fs || 44}px;${L.color ? 'border-right-color:' + L.color : ''}"><span class="ic">${L.icon || ''}</span><span>${L.text}</span></div>`;
     case 'myth': return `<div class="abs myth" style="top:${L.y}px">${L.text}</div>`;
     case 'fact': return `<div class="abs fact" style="top:${L.y}px">${L.text}</div>`;
     case 'brand': return `<div class="abs brand" style="top:${L.y}px">${L.text}</div>`;
