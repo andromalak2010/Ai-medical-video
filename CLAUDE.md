@@ -11,3 +11,19 @@
 - The user has NO Higgsfield subscription. All future video/image generation goes through PixVerse.
 - This overrides any skill (e.g. `medical-motion-video`) that says to use Higgsfield: keep the skill's
   script, voice, motion text and end-card steps, but generate every shot on PixVerse (`v6`, `off_peak: true`).
+
+## House style for medical explainers (approved 2026-12-06)
+Reference: the user's chronic-sinusitis TikTok (@dr.andro.malak). Work autonomously end-to-end; don't ask the
+user to approve every step — only ask before spending big credits or when a medical fact is uncertain.
+- Look: photo of an open lined spiral notebook on a wooden desk, detailed BLUE ballpoint medical illustration with
+  cross-hatching, RED ink for focus/arrows, YELLOW highlighter fills, a red click pen at the bottom.
+  Images are STILLS made with PixVerse `create_image` (default gpt-image model, 9:16, ~20 credits each).
+  Never put text in generated images; all Arabic text is overlaid in editing.
+- Motion: done in editing (ffmpeg): slow zooms/pans to the detail being talked about, red arrows/highlights,
+  Arabic text badges (white rounded cards, navy/yellow pills), pop-in timed to the voice.
+- Accuracy of pointers: any arrow/highlight must point at the exact matching object (same cap colour, same organ).
+  Narration must match what the drawing shows.
+- Avatar: the user's Pixar-style doctor (glasses, beard, white coat, stethoscope, "Dr. Andro" badge) —
+  Canva asset `MAHb5mjPI8U`. Appears in a corner and in the outro. Never invent a different character.
+- Structure: hook → explanation → details → myth vs fact → outro. Length ~60–70 s, brisk Egyptian Arabic voice.
+- Outro line: "تابعني عشان تستفيد وتعرف أكتر عن الطب" + "Dr. Andro Malak", avatar waving (like the sinusitis video).
