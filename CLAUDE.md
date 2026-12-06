@@ -1,9 +1,12 @@
 # ⭐ READ FIRST — the user's standing preferences (remember always, never re-ask)
 - "ورقة وقلم" (paper & pen) = the user's default and favourite style. When they ask for a video, apply the
   house style below automatically: write a hook, explain, build the full system, deliver. Don't ask how.
-- Voice: ALWAYS the user's own Cartesia voice **"Sandy"** (voice_id `e62b5403-1255-4c17-915a-b9ab193655e0`),
-  Egyptian Arabic, slightly fast (speed ~1.1). Other own voices: "Andro Malak" `9193c8ce-ae4f-42e5-b8bd-cff83fc9b175`,
-  "عمي علاء" `92c930ee-f978-412a-80ab-1462a97341cb` (second speaker for dialogues).
+- **Voice + outro character depend on the series:**
+  - **Lab-tests series (التحاليل) ONLY** → Sandy speaks: Cartesia voice **"Sandy"** `e62b5403-1255-4c17-915a-b9ab193655e0`
+    and the outro shows the **Dr. Sandy cartoon** (`assets/lab-tests/sandy-a.png`).
+  - **All other videos** → the user himself: Cartesia voice **"Andro Malak"** `9193c8ce-ae4f-42e5-b8bd-cff83fc9b175`
+    and the outro shows **his avatar** (Canva asset `MAHb5mjPI8U`).
+  - Egyptian Arabic, slightly fast (Cartesia speed ~1.1). "عمي علاء" `92c930ee-f978-412a-80ab-1462a97341cb` = second speaker for dialogues.
 - Images: Canva `generate-image` first; PixVerse only when needed. Save PixVerse credits.
 - Outro: "تابعني عشان تستفيد وتعرف أكتر عن الطب" + Dr. Andro Malak + avatar.
 
@@ -39,7 +42,7 @@ user to approve every step — only ask before spending big credits or when a me
 - Outro line: "تابعني عشان تستفيد وتعرف أكتر عن الطب" + "Dr. Andro Malak", avatar waving (like the sinusitis video).
 
 ## Updates (2026-12-06)
-- Outro character = **Dr. Sandy cartoon** (Pixar-style, black hair, white coat, teal scrubs, clipboard), from Higgsfield:
-  `assets/lab-tests/sandy-a.png`. Not the user's avatar, not the realistic Sandy.
+- Lab-tests series only: outro character = **Dr. Sandy cartoon** (Pixar-style, black hair, white coat, teal scrubs,
+  clipboard), `assets/lab-tests/sandy-a.png` — not the realistic Sandy. Other videos keep the user's avatar + voice.
 - Never time-stretch the voice (atempo) — it makes Sandy hoarse. Use Cartesia speed instead.
 - Show every image fully (no heavy zoom/crop). Fixes like these must cost no credits.
