@@ -54,11 +54,11 @@ scenes = [
             ("بتمنع التجلط", "✅", 7.4)], 170, 105, fs=40, tfs=50))]),
     # 5 lab
     dict(vo="c05", shots=[dict(vid="v4.mp4", **Z, layers=board(
-        [20, 1320, 640, 560], "في المعمل", [
+        [560, 40, 500, 520], "في المعمل", [
             ("Hematology Analyzer", "🖥️", 1.9),
             ("آلاف الخلايا في الثانية", "⚡", 3.9),
             ("كهربا + ليزر", "🔦", 5.3),
-            ("شريحة تحت الميكروسكوب", "🔬", 8.5)], 1450, 102, fs=36, tfs=48))]),
+            ("شريحة تحت الميكروسكوب", "🔬", 8.5)], 150, 92, fs=30, tfs=44))]),
 ]
 # notebook stills (filled in once the Canva images are ready)
 STILLS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "cbc_stills.py")

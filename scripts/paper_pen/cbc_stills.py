@@ -22,8 +22,8 @@ scenes = [
     dict(vo="c09", shots=[dict(img="s-wbc.png", **ZS, layers=[
         dict(t="card", text="الكرات البيضا = الجيش 🛡️", y=40, at=0.2, style="navy"),
         dict(t="card", text="الطبيعي ٤ – ١١ ألف", y=1660, at=1.5, style="yellow"),
-        dict(t="pill", text="⬆ زادت: التهاب أو عدوى", at_pt=(540, 270), raw=True, at=3.7),
-        dict(t="pill", text="⬇ قلت: المناعة بتضعف", at_pt=(540, 360), raw=True, at=6.1)])]),
+        dict(t="pill", text="⬆ زادت: التهاب أو عدوى", at_pt=(540, 250), raw=True, at=3.7),
+        dict(t="pill", text="⬇ قلت: المناعة بتضعف", at_pt=(540, 375), raw=True, at=6.1)])]),
     dict(vo="c10", shots=[dict(img="s-plt.png", **ZS, layers=[
         dict(t="card", text="الصفايح بتقفل الجرح", y=40, at=0.2, style="navy"),
         dict(t="arrow", frm=(930, 1100), to=(600, 870), at=0.9),
