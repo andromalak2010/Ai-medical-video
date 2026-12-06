@@ -23,7 +23,7 @@ New topics get new visual keys added to `src/visuals/index.tsx`.
 
 ## Brand
 Dark navy background, cyan/blue glow, Cairo font (bundled, offline), blue = O₂-poor, red = O₂-rich.
-Every video carries: "للتثقيف الصحي فقط · ليس نصيحة طبية · صوت مولّد بالذكاء الاصطناعي".
+Each video shows a short subtitle line under the captions, set by `footer` in script.json (defaults to the title).
 
 ## Voice
 Default: your own cloned Cartesia voice "Andro Malak" (`9193c8ce-…`). Audio is loudness-normalised to -14 LUFS automatically.

@@ -34,7 +34,7 @@ for (const [i, s] of script.scenes.entries()) {
   if (!fs.existsSync(file)) { console.log(`voice: scene ${i + 1}`); await tts(s.text, file); }
   scenes.push({...s, audio: `audio/${slug}/s${i + 1}.wav`, frames: Math.ceil(dur(file) * FPS) + PAD});
 }
-const props = {title: script.title, titleEn: script.titleEn, brand: 'Dr. Andro Malak', scenes};
+const props = {title: script.title, titleEn: script.titleEn, brand: 'Dr. Andro Malak', footer: script.footer ?? script.title, scenes};
 fs.writeFileSync(path.join(proj, 'props.json'), JSON.stringify(props, null, 2));
 
 // SRT (same chunking as on-screen captions)

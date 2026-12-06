@@ -82,7 +82,7 @@ const SceneWrap: React.FC<{scene: Scene; index: number}> = ({scene, index}) => {
   );
 };
 
-export const MedicalVideo: React.FC<VideoProps> = ({scenes, brand}) => {
+export const MedicalVideo: React.FC<VideoProps> = ({scenes, brand, footer}) => {
   const f = useCurrentFrame();
   const {durationInFrames} = useVideoConfig();
   let from = 0;
@@ -97,8 +97,8 @@ export const MedicalVideo: React.FC<VideoProps> = ({scenes, brand}) => {
       <div style={{position: 'absolute', top: 80, left: 0, right: 0, textAlign: 'center', fontFamily: FONT, fontWeight: 700, fontSize: 34, color: C.white, opacity: 0.85, letterSpacing: 6}}>
         DR. <span style={{color: C.cyan}}>ANDRO</span> MALAK
       </div>
-      <div style={{position: 'absolute', bottom: 200, left: 120, right: 120, textAlign: 'center', fontFamily: FONT, fontSize: 24, color: C.dim, opacity: 0.8}} dir="rtl">
-        للتثقيف الصحي فقط · ليس نصيحة طبية · صوت مولّد بالذكاء الاصطناعي
+      <div style={{position: 'absolute', bottom: 200, left: 120, right: 120, textAlign: 'center', fontFamily: FONT, fontSize: 34, fontWeight: 700, color: C.sky, opacity: 0.9}} dir="rtl">
+        {footer}
       </div>
       <div style={{position: 'absolute', bottom: 0, left: 0, height: 10, width: `${(f / durationInFrames) * 100}%`, background: `linear-gradient(90deg, ${C.blue}, ${C.cyan})`, boxShadow: `0 0 20px ${C.cyan}`}} />
       <span style={{display: 'none'}}>{brand}</span>
