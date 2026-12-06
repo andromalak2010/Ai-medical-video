@@ -1,0 +1,22 @@
+{
+  "slug": "heart-journey",
+  "title": "رحلة الدم جوّه القلب",
+  "titleEn": "The Journey of Blood Through the Heart",
+  "template": "anatomy",
+  "voiceId": "b068aef8-2c18-4a1d-bafb-e8f6d2239d60",
+  "scenes": [
+    {"visual": "heart-intro", "label": "The Heart", "text": "قلبك بيدُق حوالي مية ألف مرة في اليوم. بس عمرك سألت نفسك، الدم بيمشي إزاي جوّاه؟ تعالى نمشي معاه الرحلة كلها."},
+    {"visual": "heart:venae-cavae", "label": "Venae Cavae → Right Atrium", "text": "الرحلة بتبدأ لما الدم الفقير في الأكسجين يرجع من الجسم، عن طريق الـ superior vena cava والـ inferior vena cava، ويدخل الـ right atrium."},
+    {"visual": "heart:right-ventricle", "label": "Tricuspid Valve → Right Ventricle", "text": "من الـ right atrium، الدم بيعدّي من الـ tricuspid valve للـ right ventricle، اللي بينقبض ويزُقّه من الـ pulmonary valve."},
+    {"visual": "lungs", "label": "Pulmonary Circulation", "text": "الدم بيطلع في الـ pulmonary artery رايح للرئتين. وده من الشرايين القليلة اللي بتشيل دم فقير في الأكسجين."},
+    {"visual": "alveoli", "label": "Gas Exchange · Alveoli", "text": "في الـ alveoli، ثاني أكسيد الكربون بيخرج، والأكسجين بيدخل الدم عن طريق الـ diffusion، والدم بيبقى غني بالأكسجين."},
+    {"visual": "heart:left-side", "label": "Mitral Valve → Left Ventricle", "text": "الدم بيرجع عن طريق الـ pulmonary veins للـ left atrium، ويعدّي من الـ mitral valve للـ left ventricle. ودي أقوى غرفة في القلب، وجدارها أتخن بكتير."},
+    {"visual": "systemic", "label": "Systemic Circulation", "text": "الـ left ventricle بيضخ الدم من الـ aortic valve للـ aorta، ومنها لكل خلية في جسمك. وبعدها الدم يرجع للقلب، والرحلة تبدأ من جديد."},
+    {"visual": "outro", "label": "Dr. Andro Malak", "text": "دي كانت رحلة الدم جوّه قلبك. تابع دكتور أندرو مالك، لمعلومة طبية جديدة كل يوم."}
+  ],
+  "sources": [
+    "OpenStax Anatomy & Physiology 2e, Ch. 19.1 Heart Anatomy (openstax.org)",
+    "StatPearls: Anatomy, Thorax, Heart (NCBI Bookshelf)",
+    "Guyton & Hall Textbook of Medical Physiology, 14th ed., Ch. 9"
+  ]
+}
