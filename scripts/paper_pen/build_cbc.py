@@ -33,9 +33,9 @@ scenes = [
     # 2 what it counts — notebook: 3 cell types
     dict(vo="c02", shots=[dict(img="s-cells.png", **ZS, layers=[
         dict(t="card", text="صورة الدم بتعد الخلايا", y=70, at=0.1, style="navy"),
-        dict(t="pill", text="كرات حمرا", at_pt=(290, 1720), raw=True, at=2.0),
-        dict(t="pill", text="كرات بيضا", at_pt=(580, 1720), raw=True, at=3.4),
-        dict(t="pill", text="صفايح", at_pt=(860, 1720), raw=True, at=4.6)])]),
+        dict(t="pill", text="كرات حمرا", at_pt=(288, 320), raw=True, at=2.3),
+        dict(t="pill", text="كرات بيضا", at_pt=(576, 320), raw=True, at=3.3),
+        dict(t="pill", text="صفايح", at_pt=(864, 320), raw=True, at=4.1)])]),
     # 3 why — Sandy explains, each reason appears on the glass board on its word
     dict(vo="c03", shots=[dict(vid="v2.mp4", **Z, layers=board(
         [40, 150, 580, 1060], "بنعملها ليه؟", [
