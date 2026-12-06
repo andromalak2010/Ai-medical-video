@@ -37,3 +37,9 @@ user to approve every step — only ask before spending big credits or when a me
   Canva asset `MAHb5mjPI8U`. Appears in a corner and in the outro. Never invent a different character.
 - Structure: hook → explanation → details → myth vs fact → outro. Length ~60–70 s, brisk Egyptian Arabic voice.
 - Outro line: "تابعني عشان تستفيد وتعرف أكتر عن الطب" + "Dr. Andro Malak", avatar waving (like the sinusitis video).
+
+## Updates (2026-12-06)
+- Outro character = **Dr. Sandy cartoon** (Pixar-style, black hair, white coat, teal scrubs, clipboard), from Higgsfield:
+  `assets/lab-tests/sandy-a.png`. Not the user's avatar, not the realistic Sandy.
+- Never time-stretch the voice (atempo) — it makes Sandy hoarse. Use Cartesia speed instead.
+- Show every image fully (no heavy zoom/crop). Fixes like these must cost no credits.

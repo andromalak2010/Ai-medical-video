@@ -12,8 +12,8 @@ OUT = os.path.join(ROOT, "videos")
 BUILD = os.path.join(A, "build")
 os.makedirs(BUILD, exist_ok=True)
 W, H, FPS = 1080, 1920, 30
-TEMPO = 1.12          # speeds Sandy's voice up a bit
-PAD = 0.35            # breath between scenes
+TEMPO = 1.0           # no time-stretch: atempo made Sandy sound hoarse
+PAD = 0.3            # breath between scenes
 S = 1080 / 1125       # display->1080 scale for coordinates measured on 1125x2000 previews
 
 
@@ -31,23 +31,23 @@ def P(x, y):  # point measured on 1125x2000 preview -> 1080x1920 frame
 # Layers: card(text, y, style) / arrow(target point in 1080 frame coords) / label(text, at point)
 # ---------------------------------------------------------------------------
 scenes = [
-    dict(vo="v01", shots=[dict(img="s01.png", z=(1.0, 1.25), c=(P(560, 1000), P(520, 950)), layers=[
+    dict(vo="v01", shots=[dict(img="s01.png", z=(1.0, 1.05), c=((540, 960),) * 2, layers=[
         dict(t="card", text="نقطة دم واحدة = حكاية كاملة 🩸", y=250, at=0.4),
     ])]),
-    dict(vo="v02", shots=[dict(img="s02.png", z=(1.05, 1.15), c=(P(560, 900),) * 2, layers=[
+    dict(vo="v02", shots=[dict(img="s02.png", z=(1.0, 1.05), c=((540, 960),) * 2, layers=[
         dict(t="card", text="يعني إيه تحليل؟", y=200, at=0.0, style="navy"),
         dict(t="pill", text="دم", at_pt=P(370, 1030), at=2.2),
         dict(t="pill", text="بول", at_pt=P(560, 1030), at=2.7),
         dict(t="pill", text="مسحة", at_pt=P(760, 1030), at=3.2),
         dict(t="card", text="عينة ← قياس ← نتيجة", y=1500, at=4.2, style="yellow"),
     ])]),
-    dict(vo="v03", shots=[dict(img="s03.png", z=(1.0, 1.08), c=(P(560, 1000),) * 2, layers=[
+    dict(vo="v03", shots=[dict(img="s03.png", z=(1.0, 1.05), c=((540, 960),) * 2, layers=[
         dict(t="card", text="بنعمله ليه؟", y=150, at=0.0, style="navy"),
         dict(t="side", text="تشخيص", at_pt=P(560, 420), at=1.3),
         dict(t="side", text="كشف مبكر", at_pt=P(560, 760), at=2.8),
         dict(t="side", text="متابعة العلاج", at_pt=P(560, 1110), at=4.4),
     ])]),
-    dict(vo="v04", shots=[dict(img="s04.png", z=(1.0, 1.06), c=(P(560, 900),) * 2, layers=[
+    dict(vo="v04", shots=[dict(img="s04.png", z=(1.0, 1.05), c=((540, 960),) * 2, layers=[
         dict(t="card", text="أقسام المعمل", y=150, at=0.0, style="navy"),
         dict(t="pill", text="الدم", at_pt=(304, 735), at=1.2, raw=True),
         dict(t="pill", text="الكيميا", at_pt=(566, 545), at=1.8, raw=True),
@@ -57,47 +57,48 @@ scenes = [
     ])]),
     # Lab walkthrough: several framed shots on the same drawing, each arrow on the exact object.
     dict(vo="v05", shots=[
-        dict(img="s05-lab.png", share=0.17, z=(1.6, 1.75), c=(P(420, 560),) * 2, layers=[
-            dict(t="card", text="١- السحب", y=220, at=0.0, style="navy"),
-            dict(t="arrow", to=P(555, 400), frm=(860, 300), at=0.6),   # tourniquet strap
-            dict(t="pill", text="الرباط", at_pt=(860, 260), at=0.6, raw=True),
+        dict(img="s05-lab.png", share=0.17, z=(1.0, 1.05), c=((540, 960),) * 2, layers=[
+            dict(t="card", text="١- السحب", y=1640, at=0.0, style="navy"),
+            dict(t="arrow", to=P(555, 400), frm=(900, 330), at=0.6),   # tourniquet strap
+            dict(t="pill", text="الرباط", at_pt=(900, 290), at=0.6, raw=True),
         ]),
-        dict(img="s05-lab.png", share=0.33, z=(1.75, 1.75), c=(P(935, 700),) * 2, layers=[
-            dict(t="card", text="٢- ألوان الأنابيب", y=220, at=0.0, style="navy"),
+        dict(img="s05-lab.png", share=0.33, z=(1.0, 1.05), c=((540, 960),) * 2, layers=[
+            dict(t="card", text="٢- ألوان الأنابيب", y=1640, at=0.0, style="navy"),
             dict(t="tubelabel", text="صورة الدم", tube=P(820, 560), color="#6b3fa0", at=0.8),
             dict(t="tubelabel", text="كيميا", tube=P(935, 560), color="#c0392b", at=2.2),
             dict(t="tubelabel", text="سيولة", tube=P(1052, 560), color="#2e86c1", at=3.6),
         ]),
-        dict(img="s05-lab.png", share=0.22, z=(1.6, 1.8), c=(P(470, 1230),) * 2, layers=[
-            dict(t="card", text="٣- السنترفيوج", y=220, at=0.0, style="navy"),
+        dict(img="s05-lab.png", share=0.22, z=(1.0, 1.05), c=((540, 960),) * 2, layers=[
+            dict(t="card", text="٣- السنترفيوج", y=1640, at=0.0, style="navy"),
             dict(t="arrow", to=P(280, 1180), frm=(250, 560), at=0.4),   # centrifuge rotor
             dict(t="label", text="خلايا ⬇", to=P(625, 1370), at=1.6, color="#c0392b", side="left"),
             dict(t="label", text="بلازما ⬆", to=P(625, 1240), at=2.4, color="#b7950b", side="left"),
         ]),
-        dict(img="s05-lab.png", share=0.28, z=(1.7, 1.9), c=(P(950, 1300),) * 2, layers=[
-            dict(t="card", text="٤- الفحص", y=220, at=0.0, style="navy"),
+        dict(img="s05-lab.png", share=0.28, z=(1.0, 1.05), c=((540, 960),) * 2, layers=[
+            dict(t="card", text="٤- الفحص", y=1640, at=0.0, style="navy"),
             dict(t="arrow", to=P(940, 1300), frm=(300, 900), at=0.4),   # microscope stage
         ]),
     ]),
-    dict(vo="v06", shots=[dict(img="s06.png", z=(1.0, 1.1), c=(P(560, 900),) * 2, layers=[
+    dict(vo="v06", shots=[dict(img="s06.png", z=(1.0, 1.05), c=((540, 960),) * 2, layers=[
         dict(t="side", text="ثواني ⚡", at_pt=P(560, 470), at=0.3),
         dict(t="side", text="٢-٣ أيام ⏳", at_pt=P(560, 1250), at=3.0),
     ])]),
-    dict(vo="v07", shots=[dict(img="s07.png", z=(1.0, 1.08), c=(P(560, 900),) * 2, layers=[
+    dict(vo="v07", shots=[dict(img="s07.png", z=(1.0, 1.05), c=((540, 960),) * 2, layers=[
         dict(t="card", text="إزاي التحاليل اتطورت؟", y=140, at=0.0, style="navy"),
         dict(t="side", text="زمان: البول 🐜", at_pt=P(330, 330), at=0.4, left=True),
         dict(t="side", text="القرن ١٧: الميكروسكوب", at_pt=P(330, 800), at=5.5, left=True),
         dict(t="side", text="١٨٩٥: أول معمل مستشفى", at_pt=P(330, 1200), at=7.8, left=True),
     ])]),
-    dict(vo="v08", shots=[dict(img="s01.png", z=(1.8, 2.4), c=(P(760, 900), P(740, 880)), layers=[
-        dict(t="card", text="كرة الدم الحمرا ≈ ١٢٠ يوم", y=250, at=0.4, style="navy"),
+    dict(vo="v08", shots=[dict(img="s01.png", z=(1.0, 1.05), c=((540, 960),) * 2, layers=[
+        dict(t="card", text="كرة الدم الحمرا ≈ ١٢٠ يوم", y=150, at=0.4, style="navy"),
+        dict(t="arrow", to=P(700, 1090), frm=(250, 520), at=0.6),
         dict(t="card", text="التراكمي = متوسط ٣ شهور", y=1520, at=3.2, style="yellow"),
     ])]),
-    dict(vo="v09", shots=[dict(img="s03.png", z=(1.0, 1.0), c=(P(560, 1000),) * 2, dim=True, layers=[
+    dict(vo="v09", shots=[dict(img="s03.png", z=(1.0, 1.0), c=((540, 960),) * 2, dim=True, layers=[
         dict(t="myth", text="❌ خرافة: لازم صيام قبل أي تحليل", y=560, at=0.2),
         dict(t="fact", text="✅ الحقيقة: الصيام لتحاليل معينة بس\nزي السكر الصايم والدهون", y=980, at=3.0),
     ])]),
-    dict(vo="v10", outro=True, shots=[dict(img="avatar-wave.png", z=(1.22, 1.3), c=((540, 1150),) * 2, layers=[
+    dict(vo="v10", outro=True, shots=[dict(img="sandy-a.png", z=(1.0, 1.06), c=((540, 960),) * 2, layers=[
         dict(t="card", text="تابعني عشان تستفيد\nوتعرف أكتر عن الطب", y=1380, at=0.2, style="navy"),
         dict(t="brand", text="Dr. Andro Malak", y=1680, at=0.6),
     ])]),
