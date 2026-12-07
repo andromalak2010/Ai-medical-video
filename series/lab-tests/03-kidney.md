@@ -30,3 +30,9 @@
 
 **v2 (نفس فريم البداية):**
 "The cartoon female doctor talks to the viewer and counts on her fingers one, two, three with a friendly serious expression, glancing once toward the empty glass board beside her. The glass board stays completely empty and still. Background unchanged, no objects appear, no text, no other people. Camera completely static. Pixar animation style, smooth subtle motion."
+
+## تعديل ٢ (بعد مراجعة دكتور أندرو)
+- الحلقة دي تحاليل دم بس. الزلال اتنقل لحلقة تحليل البول الكامل.
+- الترتيب: هوك (مين يعمله، فيديو) ← افتتاحية على مرحلتين (فيديوهين): تعريف + تاريخ التحليل ← كلى فلتر ← كرياتينين ← يوريا ← eGFR ← خرافة ← ختام.
+- التاريخ: سنة ١٨٨٦، الكيميائي الألماني ماكس ياف (Max Jaffe) وصف تفاعل الكرياتينين مع حمض البكريك (تفاعل ياف)، ولسه بيتستخدم في معامل كتير لحد النهارده.
+- التكلفة: ٣ فيديوهات × ٤٥ = حوالي ١٣٥ كريديت أوف بيك.
