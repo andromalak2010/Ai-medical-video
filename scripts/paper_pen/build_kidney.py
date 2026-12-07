@@ -36,9 +36,9 @@ scenes = [
         dict(t="card", text="فلتر الجسم 🫘", y=40, at=0.0, style="navy")])]),
     dict(vo="s05", shots=[dict(img="s-creat.png", **ZS, layers=[
         dict(t="card", text="الكرياتينين = فضلات العضلات", y=40, at=0.0, style="navy"),
-        dict(t="pill", text="رجالة ٠.٧ – ١.٣", at_pt=(540, 1520), raw=True, at=3.3),
-        dict(t="pill", text="ستات ٠.٦ – ١.١", at_pt=(540, 1640), raw=True, at=7.0),
-        dict(t="card", text="عالي؟ الكلى مش بتنضف كويس ⚠️", y=1740, at=10.4, style="yellow")])]),
+        dict(t="pill", text="رجالة ٠.٧ – ١.٣", at_pt=(540, 1440), raw=True, at=3.3),
+        dict(t="pill", text="ستات ٠.٦ – ١.١", at_pt=(540, 1550), raw=True, at=7.0),
+        dict(t="card", text="عالي؟ الكلى مش بتنضف ⚠️", y=1660, at=10.4, style="yellow")])]),
     dict(vo="s06", shots=[dict(img="s-prep.png", **ZS, layers=[
         dict(t="card", text="قبل التحليل 📋", y=30, at=0.0, style="navy"),
         dict(t="pill", text="❌ جيم تقيل", at_pt=(300, 560), raw=True, at=1.2),
