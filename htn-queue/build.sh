@@ -29,14 +29,15 @@ for n in 01 02 03 04 05 06 07 08 09 10 11 12 13 14; do
   vd=$(dur $v); cd=$(dur $c)
   L=$(python3 -c "print(max($cd, $vd+0.8))")
   f=$(python3 -c "print(max(1.0, $L/$cd))")
-  inputs="-i $c -i $v"; filt="[1:a]volume=${VGAIN:-1},adelay=300|300[vo];"; mix="[vo]"; k=2
+  inputs="-i $c -i $v"; ov=overlays/$n.png; filt="[1:a]volume=${VGAIN:-1},adelay=300|300[vo];"; mix="[vo]"; k=2
   for s in ${SFX[$n]}; do
     name=${s%@*}; t=${s#*@}; ms=$(python3 -c "print(int($t*1000))")
     inputs="$inputs -i sfx/$name.wav"
     filt="$filt[$k:a]volume=${SFXGAIN:-0.55},adelay=$ms|$ms[s$k];"; mix="$mix[s$k]"; k=$((k+1))
   done
+  inputs="$inputs -loop 1 -t $L -i $ov"
   ffmpeg -v error -y $inputs -filter_complex \
-    "[0:v]setpts=$f*PTS,scale=720:1280,fps=30,trim=duration=$L[v];$filt${mix}amix=inputs=$((k-1)):normalize=0,apad,atrim=duration=$L,aformat=channel_layouts=stereo:sample_rates=44100[a]" \
+    "[0:v]setpts=$f*PTS,scale=720:1280,fps=30,trim=duration=$L[bv];[$k:v]format=rgba,fade=t=in:st=0.5:d=0.6:alpha=1[ov];[bv][ov]overlay=0:0:shortest=0,trim=duration=$L[v];$filt${mix}amix=inputs=$((k-1)):normalize=0,apad,atrim=duration=$L,aformat=channel_layouts=stereo:sample_rates=44100[a]" \
     -map "[v]" -map "[a]" -c:v libx264 -preset fast -crf 18 -c:a aac -b:a 192k build/$n.mp4
   echo "file '$n.mp4'" >> build/list.txt
 done
