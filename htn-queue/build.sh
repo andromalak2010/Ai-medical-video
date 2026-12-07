@@ -41,6 +41,15 @@ for n in 01 02 03 04 05 06 07 08 09 10 11 12 13 14; do
     -map "[v]" -map "[a]" -c:v libx264 -preset fast -crf 18 -c:a aac -b:a 192k build/$n.mp4
   echo "file '$n.mp4'" >> build/list.txt
 done
+# end card: still summary image, outro voice, music keeps running underneath
+ev=${VOICE:-voice2}/15.mp3
+if [ -f endcard-summary.png ] && [ -f "$ev" ]; then
+  EL=$(python3 -c "print($(dur $ev)+2.5)")
+  ffmpeg -v error -y -loop 1 -t $EL -i endcard-summary.png -i $ev -i sfx/boom.wav -filter_complex \
+   "[0:v]scale=720:1280,fps=30,format=yuv420p,fade=t=in:d=0.5[v];[1:a]volume=${VGAIN:-1},adelay=500|500[vo];[2:a]volume=${SFXGAIN:-0.55}[b];[vo][b]amix=inputs=2:normalize=0,apad,atrim=duration=$EL,aformat=channel_layouts=stereo:sample_rates=44100[a]" \
+   -map "[v]" -map "[a]" -c:v libx264 -preset fast -crf 18 -c:a aac -b:a 192k build/15.mp4
+  echo "file '15.mp4'" >> build/list.txt
+fi
 ffmpeg -v error -y -f concat -safe 0 -i build/list.txt -c copy build/scenes.mp4
 
 # music ducked under voice/sfx
