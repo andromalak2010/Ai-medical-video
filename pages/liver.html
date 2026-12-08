@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الكبد بيشتغل إزاي</title>
+<meta name="claude:search" content="A medical explainer on how the liver works, written in Egyptian Arabic like handwritten study notes on lined notebook paper. It shows a hand-drawn liver lobule diagram, the liver's main jobs, how to read liver function tests, a short faceless video script, and a source check list. Also called hepatic physiology notes or a liver cheat sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Lalezar&family=Noto+Naskh+Arabic:wght@400;600;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a careful student's study notes, warm and clear, clinically exact
+   IDEA: a lined notebook page written in blue pen, red pen for the important bits
+   PICTURE: a hand-drawn liver lobule: portal triad -> sinusoids -> central vein, zones 1-3
+   COLOUR and TYPE: paper white, blue ink, red margin pen, yellow highlighter; Aref Ruqaa titles, Naskh body, Caveat for English terms
+   LAYOUT: one notebook page per section, margin line on the right, sources written as footnotes */
+:root{color-scheme:light dark;
+--bg:light-dark(#e9e4d8,#15171c);--paper:light-dark(#fffdf6,#1f2229);--line:light-dark(#cfe0f3,#2c3442);
+--ink:light-dark(#1d3a8a,#b9c9ff);--red:light-dark(#c8102e,#ff7a86);--hl:light-dark(#fff27a,#6b6200);--mut:light-dark(#4a5577,#9aa5c2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/2 "Noto Naskh Arabic",serif;overflow-x:clip}
+.page{max-width:900px;margin:28px auto;background:var(--paper);position:relative;
+ padding:22px clamp(18px,4vw,44px) 30px clamp(46px,7vw,80px);
+ background-image:linear-gradient(var(--paper),var(--paper)),repeating-linear-gradient(transparent 0 33px,var(--line) 33px 34px);
+ background-blend-mode:normal;box-shadow:0 1px 2px #0002,0 10px 30px -12px #0004}
+.page{background:repeating-linear-gradient(var(--paper) 0 33px,var(--line) 33px 34px)}
+.page::before{content:"";position:absolute;top:0;bottom:0;right:clamp(30px,5vw,58px);width:2px;background:var(--red);opacity:.55}
+.page>*{margin-right:clamp(26px,4vw,40px)}
+h1,h2{font-family:"Aref Ruqaa",serif;font-weight:700;line-height:1.3;margin:6px 0 10px;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,50px);color:var(--ink)}
+h2{font-size:clamp(26px,4vw,34px);color:var(--red)}
+h3{font:600 19px/1.8 "Noto Naskh Arabic",serif;margin:12px 0 2px;text-decoration:underline wavy var(--red) 1px;text-underline-offset:6px}
+p,li{margin:0 0 4px}
+ul{padding-right:22px;margin:4px 0 10px}
+.en{font-family:Caveat,cursive;font-size:1.22em;direction:ltr;unicode-bidi:isolate;color:var(--ink)}
+mark{background:linear-gradient(transparent 35%,var(--hl) 35% 85%,transparent 85%);color:inherit;padding:0 2px}
+.r{color:var(--red);font-weight:700}
+.sup{font:700 13px Caveat,cursive;color:var(--red);vertical-align:super}
+.scroll{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px}
+.scroll a{flex:none;font:600 15px "Noto Naskh Arabic";color:var(--ink);border:1.5px solid var(--ink);border-radius:18px 4px 16px 5px;padding:4px 14px;text-decoration:none;min-height:44px;display:flex;align-items:center}
+.scroll a:focus-visible{outline:3px solid var(--red)}
+.fig{position:relative;margin:8px 0}
+.fig svg{width:100%;height:auto;display:block}
+.note{border:2px dashed var(--red);border-radius:12px 4px 14px 6px;padding:8px 14px;margin:12px 0;transform:rotate(-.4deg)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:4px 26px}
+table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.6}
+th,td{border-bottom:1.5px solid var(--line);padding:6px 6px;text-align:start;vertical-align:top}
+th{font-family:"Aref Ruqaa";font-size:19px;color:var(--red)}
+.ok{color:#0a7a3c;font-weight:700}
+.src li{font-size:15px;line-height:1.8}
+.src a{color:var(--ink)}
+.small{font-size:14px;color:var(--mut)}
+.script p{margin:0 0 6px}.t{font:700 15px Caveat;color:var(--red);direction:ltr;unicode-bidi:isolate;margin-left:6px}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ok{color:#6fe09a}}
+:root[data-theme=dark] .ok{color:#6fe09a}
+@media(max-width:600px){body{font-size:16px}.page{margin:10px 6px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1.5px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;font-weight:700;color:var(--red)}}
+@media(prefers-reduced-motion:no-preference){.flow{stroke-dasharray:6 8;animation:fl 1.6s linear infinite}@keyframes fl{to{stroke-dashoffset:-28}}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+
+<section class="page" id="top">
+<h1>الكبد بيشتغل إزاي؟</h1>
+<p>أكبر غدة في الجسم، وزنه حوالي <mark>١٫٥ كيلو</mark>، وبيعدّي عليه حوالي <mark>ربع الدم اللي القلب بيضخه كل دقيقة</mark>.<span class="sup">1</span> تخيّله <b>مصنع + مخزن + محطة تنقية</b> في نفس الوقت.</p>
+<nav class="scroll" aria-label="الأقسام"><a href="#blood">الدم داخل منين</a><a href="#lobule">الوحدة الصغيرة</a><a href="#jobs">شغلانات الكبد</a><a href="#lft">تحاليل الكبد</a><a href="#script">سكريبت الفيديو</a><a href="#check">مراجعة المصادر</a></nav>
+
+<h2 id="blood">١. الدم داخل منين؟</h2>
+<div class="cols">
+<div><h3>الوريد البابي <span class="en">Portal vein</span></h3>
+<p>حوالي <span class="r">٧٥٪</span> من الدم. جاي من المعدة والأمعاء والطحال، محمّل بكل اللي اتهضم (سكر، أحماض أمينية) وكمان بالسموم والأدوية.<span class="sup">1</span></p></div>
+<div><h3>الشريان الكبدي <span class="en">Hepatic artery</span></h3>
+<p>حوالي <span class="r">٢٥٪</span> بس من الدم، لكنه بيجيب حوالي <mark>نص الأكسجين</mark>.<span class="sup">1</span></p></div>
+</div>
+<p class="note">يعني الكبد هو <b>أول نقطة تفتيش</b> لأي حاجة داخلة من الأمعاء قبل ما توصل لباقي الجسم. وده سبب الـ <span class="en">first-pass metabolism</span> للأدوية اللي بتتاخد بالبُق.<span class="sup">1,3</span></p>
+
+<h2 id="lobule">٢. الوحدة الصغيرة: الفُصيص الكبدي</h2>
+<p>الدم من الوريد البابي والشريان بيتقابلوا في <b>الـ <span class="en">portal triad</span></b>، يمشوا في قنوات واسعة اسمها <b>الـ <span class="en">sinusoids</span></b> بين صفوف خلايا الكبد، ويخرجوا من <b>الوريد المركزي</b>. والصفرا ماشية في الاتجاه العكسي ناحية القناة المرارية.<span class="sup">1,2</span></p>
+<div class="fig">
+<svg viewBox="0 0 640 380" role="img" aria-label="رسمة فصيص كبدي: دم من البوابة للوريد المركزي، وثلاث مناطق">
+<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="color:var(--ink)">
+<path d="M320 40 L470 125 L472 290 L322 352 L170 288 L168 122 Z" stroke-width="2.4"/>
+<circle cx="320" cy="196" r="96" stroke-dasharray="3 6" stroke-width="1.4" opacity=".6"/>
+<circle cx="320" cy="196" r="52" stroke-dasharray="3 6" stroke-width="1.4" opacity=".6"/>
+<circle cx="320" cy="196" r="17" stroke-width="2.6" style="stroke:var(--red)"/>
+<g stroke-width="1.6" opacity=".85">
+<path class="flow" d="M470 125 Q400 150 334 190"/><path class="flow" d="M168 122 Q240 150 306 190"/><path class="flow" d="M472 290 Q400 250 334 204"/><path class="flow" d="M170 288 Q240 250 306 204"/><path class="flow" d="M320 40 Q312 110 320 178"/><path class="flow" d="M322 352 Q330 280 320 214"/>
+</g>
+<g stroke-width="2"><circle cx="470" cy="125" r="9"/><circle cx="168" cy="122" r="9"/><circle cx="472" cy="290" r="9"/><circle cx="170" cy="288" r="9"/><circle cx="320" cy="40" r="9"/><circle cx="322" cy="352" r="9"/></g>
+<path d="M500 108 C540 90 560 80 590 78" stroke-width="1.5"/><path d="M302 196 C250 330 140 340 70 350" stroke-width="1.5" style="stroke:var(--red)"/>
+</g>
+<g font-family="Noto Naskh Arabic" font-size="17" fill="currentColor" style="color:var(--ink)">
+<text x="598" y="72" text-anchor="end" style="direction:rtl">ثالوث بابي</text>
+<text x="606" y="96" font-family="Caveat" font-size="18" text-anchor="end">portal triad</text>
+<text x="190" y="345" text-anchor="middle" style="fill:var(--red);direction:rtl">الوريد المركزي</text>
+<text x="440" y="200" font-family="Caveat" font-size="20">Zone 1</text>
+<text x="372" y="236" font-family="Caveat" font-size="20">Zone 2</text>
+<text x="330" y="190" font-family="Caveat" font-size="16" style="fill:var(--red)">3</text>
+<text x="20" y="34" font-size="15" style="direction:rtl" text-anchor="start" opacity=".8">← الدم ماشي من البرّه للنص</text>
+</g>
+</svg>
+</div>
+<ul>
+<li><b>Zone 1</b> (جنب البوابة): أكسجين كتير، مسؤولة عن تصنيع الجلوكوز و الـ <span class="en">urea</span>.<span class="sup">2</span></li>
+<li><b>Zone 3</b> (جنب الوريد المركزي): أكسجين قليل، وفيها إنزيمات <span class="en">CYP450</span> أكتر، <mark>عشان كده هي اللي بتتأذى الأول في نقص الدم وفي تسمم الباراسيتامول</mark>.<span class="sup">2,3</span></li>
+<li>على جدران الـ <span class="en">sinusoids</span> فيه <b>خلايا كوبفر</b> <span class="en">Kupffer cells</span>: ماكروفاج بتاكل البكتيريا وكرات الدم الحمرا القديمة.<span class="sup">1</span></li>
+</ul>
+</section>
+
+<section class="page" id="jobs">
+<h2>٣. شغلانات الكبد (افتكرها كده)</h2>
+<div class="cols">
+<div><h3>بيظبط السكر</h3><p>بعد الأكل يخزّن جلوكوز على هيئة <span class="en">glycogen</span>، ووقت الصيام يفكّه أو يصنّع جلوكوز جديد (<span class="en">gluconeogenesis</span>).<span class="sup">1</span></p></div>
+<div><h3>بيصنّع البروتينات</h3><p><mark>الألبيومين</mark> (اللي ماسك الضغط الأسموزي)، ومعظم <span class="r">عوامل التجلط</span> (I، II، V، VII، IX، X…)، والـ <span class="en">thrombopoietin</span> و الـ <span class="en">hepcidin</span>.<span class="sup">1,3</span></p></div>
+<div><h3>بيشيل الأمونيا</h3><p>البروتين لما يتكسّر يطلع أمونيا سامة على المخ، والكبد يحوّلها <span class="en">urea</span> تنزل في البول (<span class="en">urea cycle</span>).<span class="sup">1</span></p></div>
+<div><h3>بيعمل الصفرا</h3><p>حوالي <mark>٦٠٠–١٠٠٠ مل في اليوم</mark>، فيها أملاح صفراوية بتهضم الدهون وبتمتص فيتامينات A D E K.<span class="sup">1</span></p></div>
+<div><h3>بيخلص من البيليروبين</h3><p>كرات الدم الحمرا القديمة ← هيم ← بيليروبين غير مقترن ← الكبد يقرنه (<span class="en">UGT1A1</span>) ← يخرج في الصفرا. لو ده وقف تظهر <span class="r">الصفرا</span> (<span class="en">jaundice</span>).<span class="sup">1,2</span></p></div>
+<div><h3>بيكسّر الأدوية والسموم</h3><p>مرحلتين: <span class="en">Phase I</span> (CYP450) و <span class="en">Phase II</span> (اقتران)، عشان تبقى قابلة للذوبان وتخرج.<span class="sup">3</span></p></div>
+<div><h3>مخزن</h3><p>جلايكوجين، فيتامين A و D و <mark>B12 (يكفي سنين)</mark>، حديد (<span class="en">ferritin</span>) ونحاس.<span class="sup">1</span></p></div>
+<div><h3>بيتعامل مع الدهون</h3><p>بيصنّع كوليسترول و <span class="en">lipoproteins</span> و <span class="en">ketone bodies</span> وقت الصيام.<span class="sup">1</span></p></div>
+</div>
+<p class="note"><b>رابط بحلقة الدم:</b> الكبد هو اللي بيصنّع عوامل التجلط، وهو اللي بيتحكم في الحديد عن طريق الـ <span class="en">hepcidin</span>، وخلايا كوبفر بتكسّر كرات الدم القديمة. عشان كده مريض تليف الكبد بينزف بسهولة.<span class="sup">1,3</span></p>
+
+<h2 id="lft">٤. تحاليل الكبد بتقول إيه؟</h2>
+<table class="stack">
+<thead><tr><th>التحليل</th><th>بيقيس إيه</th><th>لو عالي/مش طبيعي</th></tr></thead>
+<tbody>
+<tr><td><span class="en">ALT / AST</span></td><td>إنزيمات جوه خلية الكبد</td><td>الخلية بتتكسّر (التهاب، فيروس، أدوية). <span class="en">ALT</span> أخص للكبد.<span class="sup">4</span></td></tr>
+<tr><td><span class="en">ALP / GGT</span></td><td>إنزيمات القنوات المرارية</td><td>انسداد أو ركود في الصفرا (<span class="en">cholestasis</span>).<span class="sup">4</span></td></tr>
+<tr><td>بيليروبين</td><td>مقترن وغير مقترن</td><td>غير مقترن: تكسّر دم أو جلبرت. مقترن: مشكلة في الكبد أو القنوات.<span class="sup">2,4</span></td></tr>
+<tr><td>ألبيومين</td><td><b>شغل</b> الكبد (تصنيع)</td><td>واطي في المرض المزمن، لأن عمره ~٢٠ يوم.<span class="sup">4</span></td></tr>
+<tr><td><span class="en">PT / INR</span></td><td><b>شغل</b> الكبد (تجلط)</td><td>بيطول بسرعة في الفشل الحاد، لأن عامل VII عمره ساعات.<span class="sup">4</span></td></tr>
+</tbody></table>
+<p class="small">الإنزيمات بتقول «فيه أذى»، لكن الألبيومين والـ INR هما اللي بيقولوا «الكبد لسه شغّال ولا لأ».</p>
+</section>
+
+<section class="page script" id="script">
+<h2>٥. سكريبت الفيديو (حوالي ٤٥ ثانية، من غير وش)</h2>
+<p><span class="t">0–3s</span><b>Hook:</b> «عضو واحد في جسمك بيعمل أكتر من ٥٠٠ شغلانة… وانت مش حاسس بيه.»</p>
+<p><span class="t">3–10s</span>«ده الكبد. ربع الدم اللي قلبك بيضخه بيعدّي عليه كل دقيقة، وأغلبه جاي من الأمعاء على طول.»</p>
+<p><span class="t">10–20s</span>«يعني أي أكل أو دوا بتاخده، الكبد بيفتّشه الأول: يخزّن السكر، يصنّع البروتين، ويحوّل الأمونيا السامة لـ urea.»</p>
+<p><span class="t">20–30s</span>«وهو اللي بيصنّع عوامل التجلط… عشان كده مريض الكبد بينزف بسهولة. وهو اللي بيخلّص من البيليروبين… ولو وقف، جلدك بيصفّر.»</p>
+<p><span class="t">30–40s</span>«ونقطة مهمة: جرعة باراسيتامول زيادة ممكن تأذي الكبد. التزم بالجرعة المكتوبة.»</p>
+<p><span class="t">40–45s</span>«تابعني عشان الحلقة الجاية: الكلى بتنضّف الدم إزاي؟ للتثقيف الصحي فقط، مش نصيحة طبية.»</p>
+<p class="small">ملاحظة: رقم «٥٠٠ وظيفة» رقم شائع تعليمياً ومش من المراجع اللي تحت؛ لو عايز تبقى دقيق قول «مئات الوظايف».</p>
+
+<h2 id="check">٦. مراجعة المعلومات على المصادر</h2>
+<table class="stack">
+<thead><tr><th>المعلومة</th><th>المصدر</th><th>الحالة</th></tr></thead>
+<tbody>
+<tr><td>٢٥٪ من الـ cardiac output، ٧٥٪ بابي / ٢٥٪ شرياني</td><td>Guyton & Hall</td><td class="ok">✓ متراجعة</td></tr>
+<tr><td>Zone 3 أكتر عرضة للإسكيميا والباراسيتامول</td><td>Robbins، StatPearls</td><td class="ok">✓ متراجعة</td></tr>
+<tr><td>عوامل التجلط والألبيومين من الكبد</td><td>Guyton & Hall، StatPearls</td><td class="ok">✓ متراجعة</td></tr>
+<tr><td>كمية الصفرا ٦٠٠–١٠٠٠ مل/يوم</td><td>Guyton & Hall</td><td class="ok">✓ متراجعة</td></tr>
+<tr><td>تفسير ALT/ALP/INR/ألبيومين</td><td>StatPearls: Liver Function Tests</td><td class="ok">✓ متراجعة</td></tr>
+<tr><td>«٥٠٠ وظيفة»</td><td>مش موجود في المراجع</td><td class="r">⚠ تُقال بحذر</td></tr>
+</tbody></table>
+
+<h3>المصادر</h3>
+<ol class="src" dir="ltr">
+<li>Hall JE, Hall ME. <i>Guyton and Hall Textbook of Medical Physiology</i>, 14th ed. Chapter 71: The Liver.</li>
+<li>Kumar V, Abbas AK, Aster JC. <i>Robbins & Cotran Pathologic Basis of Disease</i>, 10th ed. Chapter 18: Liver and Gallbladder.</li>
+<li>Kalra A, et al. <i>Physiology, Liver</i>. StatPearls, NCBI Bookshelf. <a href="https://www.ncbi.nlm.nih.gov/books/NBK535438/">NBK535438</a></li>
+<li>Lala V, et al. <i>Liver Function Tests</i>. StatPearls, NCBI Bookshelf. <a href="https://www.ncbi.nlm.nih.gov/books/NBK482489/">NBK482489</a></li>
+</ol>
+<p class="small">للتثقيف الصحي فقط، وليس نصيحة طبية. استشر طبيبك في أي مشكلة صحية.</p>
+</section>
+</body></html>
