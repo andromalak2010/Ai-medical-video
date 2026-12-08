@@ -8,3 +8,12 @@
   white lab coat over light-blue t-shirt, stethoscope, name badge. Friendly.
 - Rule: every PixVerse shot of the doctor uses this asset as reference (mode=reference
   or first frame). Never describe him in words only.
+
+## Young man — bank accountant (default "young man" for every video)
+- PixVerse image task id: 439569088812688
+- PixVerse path: pixverse/i2i/ori/4458ab3f-86dc-426b-8d71-2a18c6874c42.png
+- Local file: assets/bank_accountant_karim.png
+- Look: Pixar-style 3D Egyptian man ~26, slim, short neat black hair side part, light stubble,
+  tired eyes, charcoal-grey suit jacket, white shirt, navy tie, grey trousers, black shoes,
+  bank ID badge on belt, black leather work bag, cigarette pack in pocket.
+- Rule: always pass this image (type=image, id 439569088812688) as reference. Never re-describe only.
