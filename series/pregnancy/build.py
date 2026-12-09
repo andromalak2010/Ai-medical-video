@@ -43,7 +43,7 @@ def vidscene(name,src,dur,overlays):
     else:
         inp=f"-f lavfi -i color=c=0x223344:s=1080x1920:r=30"; spd=""
     ins="".join(f" -loop 1 -i {o}" for o,_,_ in overlays)
-    fc=f"[0:v]{VF},zoompan=z='min(1+on*0.0006,1.15)':d=1:s=1080x1920:fps=30[v0]"
+    fc=f"[0:v]{VF},zoompan=z='min(1+on*0.0003,1.08)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30[v0]"
     last="v0"
     for i,(o,a,b) in enumerate(overlays):
         fc+=f";[{last}][{i+1}:v]overlay=0:0:enable='between(t,{a},{b})'[v{i+1}]"; last=f"v{i+1}"
@@ -61,14 +61,14 @@ for n,st,en,rev in S:
     if n=='s1': vidscene(n,B+'hook.mp4',dur,[(B+'ov_hook.png',1.2,dur)])
     elif n=='s5':
         o=lambda t:t-27.0
-        vidscene(n,B+'sex.mp4',dur,[(B+'ov_girl.png',o(29.8),dur),(B+'ov_boy.png',o(32.9),dur),(B+'ov_same.png',o(34.7),dur),(B+'ov_dad.png',o(37.0),dur)])
+        vidscene(n,B+'sex_t.mp4',dur,[(B+'ov_girl.png',o(30.3),dur),(B+'ov_boy.png',o(32.9),dur),(B+'ov_same.png',o(34.7),dur),(B+'ov_dad.png',o(37.0),dur)])
     else: paperscene(n,st,en,rev)
 open(B+'clips/all.txt','w').write("".join(f"file '{B}clips/{n}.mp4'\n" for n,*_ in S))
 run(f"ffmpeg -y -f concat -safe 0 -i {B}clips/all.txt -c copy {B}video_noaudio.mp4")
 # audio mix
 pops=[t for n,st,en,rev in S if rev for t in rev[1:]]
 whs=[st for n,st,en,rev in S if st>0]
-ev=[('whoosh.wav',t-0.2,0.5) for t in whs]+[('pop.wav',t,0.6) for t in pops]+[('shimmer.wav',2.9,0.7),('shimmer.wav',29.8,0.4),('shimmer.wav',32.9,0.4),('shutter.wav',71.3,0.9),('whoosh.wav',0.0,0.6)]
+ev=[('whoosh.wav',t-0.2,0.5) for t in whs]+[('pop.wav',t,0.6) for t in pops]+[('shimmer.wav',2.9,0.7),('shimmer.wav',30.3,0.4),('shimmer.wav',32.9,0.4),('shutter.wav',71.3,0.9),('whoosh.wav',0.0,0.6)]
 ins="".join(f" -i {B}{f}" for f,_,_ in ev)
 fc=f"[0:a]volume=1.0[vo];[1:a]volume=0.13[mu]"
 mix=["[vo]","[mu]"]
