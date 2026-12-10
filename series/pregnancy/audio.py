@@ -7,7 +7,7 @@ def note(f,d,a=0.2,h=(1,.5,.25)):
     env=np.minimum(1,t/0.8)*np.minimum(1,(d-t)/0.8); return x*env
 mf=lambda m:440*2**((m-69)/12)
 chords=[[60,64,67],[57,60,64],[53,57,60],[55,59,62]]
-L=100; out=np.zeros(int(L*SR)+6*SR)
+L=110; out=np.zeros(int(L*SR)+6*SR)
 i=0;t0=0
 while t0<L:
     c=chords[i%4]

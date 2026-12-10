@@ -91,10 +91,13 @@ def path3(im,d):
     arrow(d,(560,900),(820,790),RED); T(d,(990,700),'قناة فالوب',56,RED)
 def amp(im,d):
     d.ellipse([835,755,875,795],fill=(240,170,60)); T(d,(990,630),'الأمبولة = مكان الإخصاب',52,GRN)
+save('c',[
+ lambda im,d: title(d,'الدورة الشهرية'),
+ lambda im,d: (T(d,(990,470),'بتبدأ من',76),T(d,(990,580),'أول يوم نزول الدم',90,RED)),
+ lambda im,d: (d.rounded_rectangle([340,720,740,1020],30,outline=RED,width=7),T(d,(540,790),'التبويض',60,anchor='mm'),T(d,(540,900),'يوم 14',110,RED,CA,'mm'),T(d,(540,1090),'لو الدورة ٢٨ يوم',66,anchor='mm')),
+])
 save('s6',[
- lambda im,d: title(d,'الدورة والتبويض'),
- lambda im,d: (T(d,(990,420),'الدورة بتبدأ من',66),T(d,(990,510),'أول يوم نزول الدم',72,RED)),
- lambda im,d: (d.rounded_rectangle([140,380,400,580],20,outline=RED,width=6),T(d,(270,430),'اليوم',50,anchor='mm'),T(d,(270,515),'14',100,RED,CA,'mm'),T(d,(270,610),'لو الدورة ٢٨',44,anchor='mm')),
+ lambda im,d: title(d,'رحلة الحيوان المنوي'),
  path1, path2, path3, amp,
 ])
 # S7 division
@@ -135,10 +138,13 @@ save('s8b',[
                T(d,(950,520),'+ ٧ أيام',86),T(d,(950,660),'− ٣ شهور',86),T(d,(950,800),'+ سنة',86)),
 ])
 save('q',[
- lambda im,d: (title(d,'سؤال ليك 🤔'.replace(' 🤔',''),INK),T(d,(990,450),'لو دورتك:',76),
-               T(d,(540,600),'٢٢ يوم ؟',90,RED,anchor='mm'),T(d,(540,730),'٣٥ يوم ؟',90,RED,anchor='mm'),T(d,(540,860),'٤٠ يوم ؟',90,RED,anchor='mm'),
-               T(d,(990,1010),'التبويض هيبقى إمتى؟',80)),
- lambda im,d: (d.rounded_rectangle([420,1110,1000,1230],30,fill=GRN),d.text((710,1170),'تابعنا والإجابة جاية',font=F(54,CA),fill='white',anchor='mm',direction='rtl')),
+ lambda im,d: (title(d,'سؤال ليك',INK),T(d,(990,430),'لو دورتك:',70),
+               T(d,(540,550),'٢٢ يوم ؟   ٣٥ يوم ؟   ٤٠ يوم ؟',66,RED,anchor='mm'),
+               T(d,(990,680),'التبويض هيبقى إمتى؟',78)),
+ lambda im,d: T(d,(990,800),'✍ اكتب إجابتك في الكومنتات'.replace('✍ ',''),60,GRN),
+ lambda im,d: (d.rounded_rectangle([140,860,1000,970],30,fill=GRN),d.text((570,915),'تابعني عشان تعرف الإجابة في الفيديو الجاي',font=F(36,CA),fill='white',anchor='mm',direction='rtl')),
+ lambda im,d: (d.line([(160,1010),(990,1010)],fill=GRAY,width=3),T(d,(990,1080),'وسؤال كمان:',64,RED),T(d,(990,1170),'تحليل الحمل في البيت',66),T(d,(990,1250),'بيبان إيجابي بعد كام يوم؟',66)),
+ lambda im,d: T(d,(990,1330),'قولّي في الكومنتات 👇'.replace(' 👇',''),60,GRN),
 ])
 def summ(im,d):
     title(d,'الملخص',RED)

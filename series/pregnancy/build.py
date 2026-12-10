@@ -4,18 +4,19 @@ D='/tmp/claude-0/s/768502224712/scratchpad/'; B=D+'build/'; os.makedirs(B+'clips
 CA=D+'fonts/cairo.ttf'; RQ=D+'fonts/ruqaa.ttf'
 def run(c): subprocess.run(c,shell=True,check=True,stderr=subprocess.DEVNULL)
 # scene: (name, start, end, [reveal times])
-S=[('s1',0,3.62,None),
-   ('s2',3.62,9.1,[3.62,5.2,6.2,7.2]),
-   ('s3',9.1,21.3,[9.1,10.9,12.0,15.3,18.6]),
-   ('s4',21.3,28.6,[21.3,22.0,23.6,25.9]),
-   ('s5',28.6,40.9,None),
-   ('s6',40.9,55.6,[40.9,41.7,43.5,47.4,49.5,51.5,53.1]),
-   ('s7',55.6,67.2,[55.6,56.0,57.4,58.3,59.0,61.6,64.5]),
-   ('s8',67.2,78.4,[67.2,67.7,68.8,71.1]),
-   ('s8b',78.4,82.9,[78.4]),
-   ('q',82.9,89.0,[82.9,87.4]),
-   ('s9',89.0,91.7,[89.0,89.3]),
-   ('s10',91.7,98.4,[91.7,94.6])]
+S=[('s1',0,3.84,None),
+   ('s2',3.84,9.9,[3.84,5.4,6.5,7.6]),
+   ('s3',9.9,22.4,[9.9,11.6,12.8,16.0,19.6]),
+   ('s4',22.4,29.9,[22.4,23.1,24.7,27.0]),
+   ('s5',29.9,42.2,None),
+   ('c',42.2,48.4,[42.2,43.2,45.2]),
+   ('q',48.4,62.9,[48.4,53.5,55.0,57.0,61.4]),
+   ('s6',62.9,72.5,[62.9,65.0,66.8,68.5,69.9]),
+   ('s7',72.5,84.6,[72.5,72.9,74.3,75.2,75.9,78.8,81.6]),
+   ('s8',84.6,95.1,[84.6,85.3,86.5,89.2]),
+   ('s8b',95.1,99.7,[95.1]),
+   ('s9',99.7,102.0,[99.7,100.1]),
+   ('s10',102.0,107.8,[102.0,104.9])]
 def pill(path,lines,y0,size=72,bg=(200,30,40,230)):
     im=Image.new('RGBA',(1080,1920),(0,0,0,0)); d=ImageDraw.Draw(im); f=ImageFont.truetype(CA,size)
     y=y0
@@ -62,15 +63,15 @@ for n,st,en,rev in S:
     dur=en-st
     if n=='s1': vidscene(n,B+'hook.mp4',dur,[(B+'ov_hook.png',1.2,dur)])
     elif n=='s5':
-        o=lambda t:t-28.6
-        vidscene(n,B+'sex_t.mp4',dur,[(B+'ov_girl.png',o(31.9),dur),(B+'ov_boy.png',o(34.1),dur),(B+'ov_same.png',o(36.4),dur),(B+'ov_dad.png',o(38.7),dur)])
+        o=lambda t:t-29.9
+        vidscene(n,B+'sex_t.mp4',dur,[(B+'ov_girl.png',o(33.4),dur),(B+'ov_boy.png',o(35.5),dur),(B+'ov_same.png',o(38.2),dur),(B+'ov_dad.png',o(40.4),dur)])
     else: paperscene(n,st,en,rev)
 open(B+'clips/all.txt','w').write("".join(f"file '{B}clips/{n}.mp4'\n" for n,*_ in S))
 run(f"ffmpeg -y -f concat -safe 0 -i {B}clips/all.txt -c copy {B}video_noaudio.mp4")
 # audio mix
 pops=[t for n,st,en,rev in S if rev for t in rev[1:]]
 whs=[st for n,st,en,rev in S if st>0]
-ev=[('whoosh.wav',t-0.2,0.5) for t in whs]+[('pop.wav',t,0.6) for t in pops]+[('shimmer.wav',2.6,0.7),('shimmer.wav',31.9,0.4),('shimmer.wav',34.1,0.4),('shutter.wav',89.3,0.9),('whoosh.wav',0.0,0.6)]
+ev=[('whoosh.wav',t-0.2,0.5) for t in whs]+[('pop.wav',t,0.6) for t in pops]+[('shimmer.wav',2.8,0.7),('shimmer.wav',33.4,0.4),('shimmer.wav',35.5,0.4),('shutter.wav',100.1,0.9),('whoosh.wav',0.0,0.6)]
 ins="".join(f" -i {B}{f}" for f,_,_ in ev)
 fc=f"[0:a]volume=1.0[vo];[1:a]volume=0.13[mu]"
 mix=["[vo]","[mu]"]
